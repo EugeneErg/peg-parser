@@ -88,6 +88,17 @@ milliseconds, plain text alone a few milliseconds.
   backtracks a lot, `new Grammar(…, memoize: true)` remembers every rule result by offset (packrat
   parsing): linear time on any grammar, at the cost of memory.
 
+## A grammar from a recursive pattern
+
+A grammar already written as a PCRE pattern, with `(?(DEFINE)…)`, `(?&name)` or `(?R)`, need not be written again:
+[eugene-erg/regex-grammar](https://github.com/EugeneErg/regex-grammar) turns it into a `Grammar` whose named groups
+are the nodes of the tree, and finds where it and PCRE read a subject differently.
+
+```php
+$grammar = EugeneErg\RegexGrammar\RegexGrammar::from('/\((?:[^()]++|(?R))*\)/');
+(new Parser($grammar))->matches('(a(b)c)');   // true
+```
+
 ## Development
 
 ```bash
