@@ -104,3 +104,5 @@ $grammar = EugeneErg\RegexGrammar\RegexGrammar::from('/\((?:[^()]++|(?R))*\)/');
 ```bash
 composer check   # pint, phpstan (level max), phpunit
 ```
+
+What changed in each version: [releases](https://github.com/EugeneErg/peg-parser/releases).
